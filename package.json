@@ -1,0 +1,11 @@
+{
+  "name": "minimax-gift",
+  "version": "1.0.0",
+  "description": "MiniMax 登录送7天Key活动网站",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4"
+  }
+}

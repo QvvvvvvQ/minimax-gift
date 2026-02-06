@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax - 登录送7天Key</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>MiniMax 登录送 7 天 Key</h1>
+    <p class="subtitle">登录 MiniMax 账号，即刻领取 7 天 API Access Token</p>
+
+    <!-- Step 1: Region select -->
+    <div id="step-region">
+      <p class="label">选择区域</p>
+      <div class="region-buttons">
+        <button class="region-btn selected" data-region="cn">CN（中国）</button>
+        <button class="region-btn" data-region="global">Global（海外）</button>
+      </div>
+      <button id="btn-start" class="primary-btn">领取 7 天 Key</button>
+    </div>
+
+    <!-- Step 2: Waiting for auth -->
+    <div id="step-auth" class="hidden">
+      <p class="label">请在弹出的页面中完成登录授权</p>
+      <div class="code-display">
+        <span class="code-label">授权码</span>
+        <span id="user-code" class="code-value"></span>
+      </div>
+      <p class="hint">如果页面没有自动打开，请 <a id="verify-link" href="#" target="_blank">点击这里</a></p>
+      <div class="spinner"></div>
+      <p id="poll-status" class="poll-status">等待授权中...</p>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div id="step-success" class="hidden">
+      <div class="success-icon">&#10003;</div>
+      <p class="label success-text">领取成功！</p>
+      <div id="notification-msg" class="notification hidden"></div>
+      <div class="token-box">
+        <label>Access Token</label>
+        <div class="token-row">
+          <input id="token-value" type="text" readonly />
+          <button id="btn-copy" class="copy-btn">复制</button>
+        </div>
+      </div>
+      <p id="expires-at" class="expires"></p>
+      <button id="btn-reset" class="secondary-btn">重新领取</button>
+    </div>
+
+    <!-- Error -->
+    <div id="step-error" class="hidden">
+      <p class="error-text" id="error-msg"></p>
+      <button id="btn-retry" class="secondary-btn">重试</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
